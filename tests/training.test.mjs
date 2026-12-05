@@ -49,7 +49,7 @@ t('día que toca, último registro y series', () => {
   assert.equal(lastFor(ss, 'x').date, '2026-11-12')
   assert.equal(lastFor(ss, 'x', '2026-11-12').date, '2026-11-10')
   const sr = seriesFor(ss, 'x')
-  assert.equal(sr.length, 2); assert.equal(sr[1].max, 22.5); assert.equal(sr[1].vol, 22.5 * 6 + 160)
+  assert.equal(sr.length, 2); assert.equal(sr[1].best, 160); assert.equal(sr[1].vol, 22.5 * 6 + 160); assert.equal(sr[1].avg, (135 + 160) / 2); assert.deepEqual(sr[1].pr, [135, 160])
 })
 t('semanas', () => {
   assert.equal(weekStart('2026-11-27'), '2026-11-23') // viernes -> lunes

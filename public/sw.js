@@ -1,6 +1,6 @@
 // Guarda la app en el teléfono para que abra sin conexión.
 // Los datos no pasan por acá: se guardan en el teléfono y se sincronizan con Supabase desde la app.
-const CACHE = 'mi-rutina-v1'
+const CACHE = 'mi-rutina-v2'
 const SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/icon-180.png']
 
 self.addEventListener('install', e => {

@@ -6,7 +6,6 @@ export const today = (d = new Date()) => { const x = new Date(d); x.setMinutes(x
 export const fdate = (s, ref = today()) => { const [y, m, d] = s.split('-'); return `${+d}/${+m}${y !== ref.slice(0, 4) ? '/' + y.slice(2) : ''}` }
 export const num = v => { if (v === '' || v == null) return null; const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n }
 export const fk = n => n == null ? '—' : (Math.round(n * 10) / 10).toLocaleString('es-AR')
-export const e1rm = s => s.w * (1 + s.r / 30) // Epley
 export const weekStart = ds => { const d = new Date(ds + 'T12:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toISOString().slice(0, 10) }
 
 // ---------- Rutinas ----------
@@ -87,11 +86,13 @@ export function suggest(ex, last) {
 export const sessionId = (date, routineId, day) => `s-${date}-${routineId}-d${day}`
 
 // Datos de un ejercicio a lo largo del tiempo, para el gráfico.
+// Cada serie vale peso × reps. best = mejor serie del día, avg = promedio de las series, vol = suma de todas.
 export function seriesFor(sessions, exId) {
   return sortSessions(sessions).map(s => {
     const e = s.entries.find(x => x.ex === exId)
     if (!e || !e.sets.length) return null
-    return { date: s.date, sets: e.sets, max: Math.max(...e.sets.map(x => x.w)), e1rm: Math.max(...e.sets.map(e1rm)), vol: e.sets.reduce((a, x) => a + x.w * x.r, 0) }
+    const pr = e.sets.map(x => x.w * x.r), vol = pr.reduce((a, b) => a + b, 0)
+    return { date: s.date, sets: e.sets, pr, best: Math.max(...pr), avg: vol / pr.length, vol }
   }).filter(Boolean)
 }
 
