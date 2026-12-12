@@ -64,7 +64,7 @@ export default function Rutinas({ plan, sessions, dayIdx, setDayIdx, date, exist
       <div className="days">
         {r.days.map((x, i) => (
           <button key={i} className="day" aria-pressed={i === dayIdx} onClick={() => setDayIdx(i)}>
-            <b>{x.name}{i === nd && <span className="next"> · te toca</span>}</b><span className="f">{x.focus}</span>
+            <b>{x.name}{i === nd && <span className="next">Te toca</span>}</b><span className="f">{x.focus}</span>
           </button>
         ))}
       </div>
