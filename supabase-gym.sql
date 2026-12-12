@@ -1,11 +1,14 @@
 -- =============================================
--- MI RUTINA — tablas de la app de gimnasio
+-- MI RUTINA — tablas de la app de gimnasio (proyecto gastos-rutina, sin login)
 -- Pegá esto en Supabase → SQL Editor → Run (se puede correr más de una vez)
+--
+-- OJO: la app no tiene login. Cualquiera con la URL (o la key pública) puede leer y modificar.
+-- La app usa siempre el mismo user_id (ver OWNER en src/App.jsx).
 -- =============================================
 
 -- Rutina actual + rutinas anteriores (una fila por usuario, el plan va como JSON).
 create table if not exists public.gym_plans (
-  user_id uuid primary key references auth.users(id) on delete cascade,
+  user_id uuid primary key,
   plan jsonb not null,
   updated_at timestamptz default now()
 );
@@ -14,7 +17,7 @@ create table if not exists public.gym_plans (
 --   id      : 's-<fecha>-<rutina>-d<día>' (lo arma la app, así volver a guardar el mismo día lo actualiza)
 --   entries : [{ ex: id del ejercicio, sets: [{ w: kg, r: reps, rir: reps en reserva o null }] }]
 create table if not exists public.gym_sessions (
-  user_id uuid references auth.users(id) on delete cascade not null,
+  user_id uuid not null,
   id text not null,
   date text not null,
   day int not null,
@@ -29,11 +32,8 @@ create index if not exists gym_sessions_user_date on public.gym_sessions (user_i
 
 alter table public.gym_plans enable row level security;
 alter table public.gym_sessions enable row level security;
-
--- Cada usuario ve y modifica solo lo suyo.
-drop policy if exists "Own gym_plans" on public.gym_plans;
-create policy "Own gym_plans" on public.gym_plans
-  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
-drop policy if exists "Own gym_sessions" on public.gym_sessions;
-create policy "Own gym_sessions" on public.gym_sessions
-  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+grant select, insert, update, delete on public.gym_plans, public.gym_sessions to anon, authenticated;
+drop policy if exists "App abierta" on public.gym_plans;
+create policy "App abierta" on public.gym_plans for all to anon, authenticated using (true) with check (true);
+drop policy if exists "App abierta" on public.gym_sessions;
+create policy "App abierta" on public.gym_sessions for all to anon, authenticated using (true) with check (true);

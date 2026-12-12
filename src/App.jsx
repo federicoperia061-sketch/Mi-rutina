@@ -137,7 +137,6 @@ function Gym({ user }) {
               onRepsDone={ex => setRestEnd(Date.now() + (ex.t === 'P' ? 150 : 75) * 1000)} />
           : <Progreso plan={plan} sessions={sessions} onDelete={id => { deleteSession(id); showToast('Entrenamiento borrado') }} />}
       </main>
-      {user && supabase && <p className="note" style={{ textAlign: 'center' }}>{user.email} · <button className="linkbtn" onClick={() => supabase.auth.signOut()}>Salir</button></p>}
     </div>
     {tab === 'rut' && <div className="savebar"><div className="wrap">
       <input type="date" value={date} onChange={e => setDate(e.target.value)} aria-label="Fecha del entrenamiento" />
@@ -151,40 +150,10 @@ function Gym({ user }) {
   </>
 }
 
-function Login() {
-  const [busy, setBusy] = useState(false)
-  async function signIn() {
-    setBusy(true)
-    await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin } })
-  }
-  return <div className="login">
-    <h1>Mi rutina</h1>
-    <p>Entrá con tu cuenta de Google para guardar tus entrenamientos en la nube. Después funciona también sin conexión.</p>
-    {!navigator.onLine && <p className="warn">Necesitás conexión para entrar la primera vez.</p>}
-    <button className="btn pri" onClick={signIn} disabled={busy}>{busy ? 'Abriendo Google…' : 'Entrar con Google'}</button>
-  </div>
-}
-
-// Último usuario que entró: sirve para abrir la app sin señal aunque la sesión de Google haya vencido.
-const LAST = 'gym-last-user'
+// Sin login: la app usa siempre el mismo usuario (el id con el que se guardaron los datos originales),
+// así los entrenamientos ya cargados y lo que esté guardado en el teléfono siguen apareciendo.
+const OWNER = { id: 'e379e64f-e04f-477f-9f6d-35ef89de4db9' }
 
 export default function App() {
-  const [user, setUser] = useState(undefined)
-  useEffect(() => {
-    if (!supabase) { setUser(null); return }
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      const u = session?.user ?? null
-      if (u) { ls.set(LAST, { id: u.id, email: u.email }); setUser(u) }
-      else setUser(!navigator.onLine ? ls.get(LAST, null) : null)
-    }).catch(() => setUser(ls.get(LAST, null)))
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((e, session) => {
-      const u = session?.user ?? null
-      if (u) { ls.set(LAST, { id: u.id, email: u.email }); setUser(u) }
-      else if (e === 'SIGNED_OUT') { localStorage.removeItem(LAST); setUser(null) }
-    })
-    return () => subscription.unsubscribe()
-  }, [])
-  if (user === undefined) return <div className="login"><p>Cargando…</p></div>
-  if (supabase && !user) return <Login />
-  return <Gym key={user?.id || 'local'} user={user} />
+  return <Gym user={OWNER} />
 }
