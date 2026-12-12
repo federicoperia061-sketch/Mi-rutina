@@ -122,3 +122,29 @@ td{padding:9px 4px;border-bottom:1px solid var(--line);font-family:var(--M);font
 @media(max-width:520px){.days .day .f{display:none}.kpis{gap:8px}.kpi{padding:10px}.kpi span{font-size:10px}.kpi b{font-size:17px}.savebar input{width:136px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .tag{flex:none}.hdr-r{flex:none}
+
+/* ===== Estilo "Vidrio" (el mismo que eligió fede para Mis gastos) ===== */
+:root{
+  --bg:#0a0a14;--bg2:rgba(255,255,255,.04);--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.12);--line:rgba(255,255,255,.1);--bd:rgba(255,255,255,.14);
+  --ink:#ffffff;--t2:#c7c9e0;--t3:#8d90ad;--grn:#5eead4;--grnD:rgba(94,234,212,.14);--blu:#5eead4;
+  --sh:0 1px 0 rgba(255,255,255,.12) inset,0 20px 40px -20px rgba(0,0,0,.6)}
+body{background:
+  radial-gradient(600px 400px at 10% 0%,rgba(236,72,153,.35),transparent 70%),
+  radial-gradient(600px 500px at 100% 30%,rgba(59,130,246,.35),transparent 70%),
+  radial-gradient(700px 500px at 30% 100%,rgba(20,184,166,.3),transparent 70%),#0a0a14;background-attachment:fixed}
+.ex,.day,.kpi,.fig,.weeks,.seg,.tabs,.hint{backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%)}
+.tabs{background:rgba(255,255,255,.08)}
+.tabs button[aria-selected=true],.seg button[aria-pressed=true]{background:rgba(255,255,255,.14)}
+.btn.pri{color:#062a25;box-shadow:0 6px 18px -8px rgba(94,234,212,.6)}
+.btn:hover{border-color:rgba(255,255,255,.3)}
+.day[aria-pressed=true]{border-color:rgba(94,234,212,.6)}
+.sets input,.sets .n,.hint{background:rgba(0,0,0,.2)}
+.sets input:focus{border-color:rgba(94,234,212,.6)}
+.savebar{background:linear-gradient(transparent,rgba(10,10,20,.92) 35%)}
+.savebar input{background:rgba(255,255,255,.08);backdrop-filter:blur(16px)}
+.sheet .in{background:rgba(22,22,36,.92);backdrop-filter:blur(24px)}
+.timer{background:rgba(30,30,50,.85)}
+.timer.done{border-color:rgba(94,234,212,.6);background:rgba(94,234,212,.15)}
+select{background:rgba(255,255,255,.06)}
+select option{background:#16162a}
+.wk .bar{background:rgba(255,255,255,.1)}
