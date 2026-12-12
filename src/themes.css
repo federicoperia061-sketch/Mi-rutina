@@ -1,0 +1,80 @@
+/* ===== Estilos de Mi rutina (se eligen con el botón Estilo) =====
+   "Pizarra" es la base de index.css. Cada tema pisa variables y algunos detalles. */
+
+/* --- Vidrio --- */
+:root[data-theme=vidrio]{
+  --bg:#0a0a14;--bg2:rgba(255,255,255,.04);--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.12);--line:rgba(255,255,255,.1);--bd:rgba(255,255,255,.14);--bdh:rgba(255,255,255,.3);
+  --ink:#fff;--t2:#c7c9e0;--t3:#8d90ad;--grn:#5eead4;--grnD:rgba(94,234,212,.14);--blu:#5eead4;--sh:0 1px 0 rgba(255,255,255,.12) inset,0 20px 40px -20px rgba(0,0,0,.6);
+  --glass:rgba(255,255,255,.08);--chip:rgba(255,255,255,.14);--onacc:#062a25;--accSh:rgba(94,234,212,.6);--accFocus:rgba(94,234,212,.6);--accBd:rgba(94,234,212,.6);
+  --field:rgba(0,0,0,.2);--sheetbg:rgba(22,22,36,.92);--timerbg:rgba(30,30,50,.85);--doneBg:rgba(94,234,212,.15);--savefade:rgba(10,10,20,.92)}
+:root[data-theme=vidrio] body{background:radial-gradient(600px 400px at 10% 0%,rgba(236,72,153,.35),transparent 70%),radial-gradient(600px 500px at 100% 30%,rgba(59,130,246,.35),transparent 70%),radial-gradient(700px 500px at 30% 100%,rgba(20,184,166,.3),transparent 70%),#0a0a14;background-attachment:fixed}
+:root[data-theme=vidrio] :is(.ex,.day,.kpi,.fig,.weeks,.seg,.tabs,.hint){backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%)}
+:root[data-theme=vidrio] select option{background:#16162a}
+
+/* --- Hierro: industrial, acero y naranja --- */
+:root[data-theme=hierro]{
+  --bg:#0e0f11;--bg2:#15171a;--card:#1a1c20;--card2:#26292e;--line:rgba(255,255,255,.07);--bd:rgba(255,255,255,.11);--bdh:rgba(255,122,26,.6);
+  --ink:#f1f1ef;--t2:#a8acb3;--t3:#6f747c;--grn:#ff7a1a;--grnD:rgba(255,122,26,.12);--blu:#ff7a1a;--amb:#ffb547;
+  --glow:rgba(255,122,26,.1);--glass:rgba(18,19,22,.85);--chip:#2d3036;--onacc:#1a0c00;--accSh:rgba(255,122,26,.55);--accFocus:rgba(255,122,26,.6);--accBd:rgba(255,122,26,.7);
+  --doneBg:rgba(255,122,26,.14);--timerbg:rgba(30,32,36,.96);--r:8px;
+  --D:'Barlow Condensed','Inter Tight',sans-serif}
+:root[data-theme=hierro] body{background:repeating-linear-gradient(135deg,rgba(255,255,255,.012) 0 2px,transparent 2px 9px),radial-gradient(900px 400px at 50% -150px,rgba(255,122,26,.12),transparent 70%),var(--bg);background-attachment:fixed}
+:root[data-theme=hierro] h1{font-size:30px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+:root[data-theme=hierro] .exh h3{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+:root[data-theme=hierro] :is(.tabs,.tabs button,.seg,.seg button,.day,.btn,.kpi,.sets input,.hint){border-radius:6px}
+:root[data-theme=hierro] .tabs button,:root[data-theme=hierro] .day b{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.05em;font-size:16px}
+:root[data-theme=hierro] .ex{border-left:3px solid var(--grn)}
+:root[data-theme=hierro] .btn.pri{text-transform:uppercase;letter-spacing:.06em;font-family:'Barlow Condensed',sans-serif;font-size:19px}
+
+/* --- Energía: negro y rojo deportivo, títulos en itálica --- */
+:root[data-theme=energia]{
+  --bg:#08080a;--bg2:#101013;--card:#141418;--card2:#202026;--line:rgba(255,255,255,.07);--bd:rgba(255,255,255,.1);--bdh:rgba(255,59,92,.6);
+  --ink:#fff;--t2:#b4b4bd;--t3:#75757f;--grn:#ff3b5c;--grnD:rgba(255,59,92,.12);--blu:#ff3b5c;--red:#ff8a8a;
+  --glow:rgba(255,59,92,.16);--glass:rgba(16,16,20,.85);--chip:#26262e;--onacc:#fff;--accSh:rgba(255,59,92,.6);--accFocus:rgba(255,59,92,.6);--accBd:rgba(255,59,92,.7);
+  --doneBg:rgba(255,59,92,.14);--D:'Barlow Condensed','Inter Tight',sans-serif}
+:root[data-theme=energia] h1{font-size:32px;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.01em}
+:root[data-theme=energia] .exh h3{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;font-style:italic;text-transform:uppercase}
+:root[data-theme=energia] .btn.pri{background:linear-gradient(135deg,#ff5e3a,#ff2d6f);font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:20px;letter-spacing:.03em}
+:root[data-theme=energia] .day[aria-pressed=true]{background:linear-gradient(135deg,rgba(255,94,58,.18),rgba(255,45,111,.18))}
+:root[data-theme=energia] .tabs button[aria-selected=true]{background:linear-gradient(135deg,#ff5e3a,#ff2d6f);color:#fff}
+
+/* --- Atleta: claro y azul eléctrico --- */
+:root[data-theme=atleta]{color-scheme:light;
+  --bg:#f1f4f9;--bg2:#f7f9fc;--card:#fff;--card2:#e9eef6;--line:rgba(15,23,42,.08);--bd:rgba(15,23,42,.12);--bdh:rgba(37,99,235,.5);
+  --ink:#0b1220;--t2:#475569;--t3:#94a3b8;--grn:#2563eb;--grnD:rgba(37,99,235,.08);--blu:#2563eb;--amb:#b45309;--red:#dc2626;
+  --sh:0 1px 2px rgba(15,23,42,.05),0 10px 28px -14px rgba(15,23,42,.2);--glow:rgba(37,99,235,.08);--glass:rgba(255,255,255,.85);--chip:#fff;--hi:rgba(255,255,255,.9);
+  --onacc:#fff;--accSh:rgba(37,99,235,.45);--accFocus:rgba(37,99,235,.5);--accBd:rgba(37,99,235,.6);
+  --field:#f7f9fc;--sheetbg:#f1f4f9;--timerbg:rgba(255,255,255,.96);--doneBg:#e6efff;--savefade:#f1f4f9;--F:'DM Sans',system-ui,sans-serif}
+:root[data-theme=atleta] .tabs button[aria-selected=true],:root[data-theme=atleta] .seg button[aria-pressed=true]{box-shadow:0 1px 3px rgba(15,23,42,.14)}
+:root[data-theme=atleta] .brand img{box-shadow:0 4px 12px rgba(15,23,42,.25)}
+
+/* --- Olímpico: azul noche y dorado --- */
+:root[data-theme=olimpico]{
+  --bg:#060b16;--bg2:#0b1324;--card:#0f1a30;--card2:#18264a;--line:rgba(233,196,106,.1);--bd:rgba(233,196,106,.16);--bdh:rgba(233,196,106,.45);
+  --ink:#f4f1e8;--t2:#b8bfd3;--t3:#7682a0;--grn:#e9c46a;--grnD:rgba(233,196,106,.12);--blu:#e9c46a;
+  --glow:rgba(233,196,106,.1);--glass:rgba(10,18,36,.85);--chip:#1d2c52;--onacc:#1e1400;--accSh:rgba(233,196,106,.5);--accFocus:rgba(233,196,106,.55);--accBd:rgba(233,196,106,.65);
+  --doneBg:rgba(233,196,106,.12);--D:'Space Grotesk',sans-serif}
+:root[data-theme=olimpico] .btn.pri{background:linear-gradient(180deg,#f3d78b,#cfa443)}
+:root[data-theme=olimpico] h1{letter-spacing:.01em}
+:root[data-theme=olimpico] .kpi b,:root[data-theme=olimpico] .day[aria-pressed=true] b{color:#f3d78b}
+
+/* --- Tiza: pizarrón de gimnasio, verde oscuro con tiza y amarillo --- */
+:root[data-theme=tiza]{
+  --bg:#1b2420;--bg2:#202b26;--card:#24302a;--card2:#2f3d36;--line:rgba(255,255,255,.08);--bd:rgba(255,255,255,.14);--bdh:rgba(250,224,90,.5);
+  --ink:#f2f0e6;--t2:#c3c7bd;--t3:#8c958c;--grn:#fae05a;--grnD:rgba(250,224,90,.12);--blu:#fae05a;
+  --glow:rgba(255,255,255,.05);--glass:rgba(30,40,35,.88);--chip:#354539;--onacc:#1c1a05;--accSh:rgba(250,224,90,.4);--accFocus:rgba(250,224,90,.55);--accBd:rgba(250,224,90,.6);
+  --doneBg:rgba(250,224,90,.12);--sh:none;--D:'Barlow Condensed',sans-serif}
+:root[data-theme=tiza] body{background:radial-gradient(800px 500px at 30% 0%,rgba(255,255,255,.05),transparent 70%),radial-gradient(600px 400px at 90% 80%,rgba(255,255,255,.03),transparent 70%),var(--bg);background-attachment:fixed}
+:root[data-theme=tiza] h1{font-size:30px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+:root[data-theme=tiza] .ex,:root[data-theme=tiza] .kpi,:root[data-theme=tiza] .weeks,:root[data-theme=tiza] .fig{border:1.5px dashed rgba(242,240,230,.18)}
+:root[data-theme=tiza] .exh h3{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:700;letter-spacing:.02em}
+
+/* Selector */
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.themebtn{text-align:left;border:2px solid var(--line);border-radius:14px;padding:0;overflow:hidden;cursor:pointer;background:none;color:var(--ink)}
+.themebtn[aria-pressed=true]{border-color:var(--grn)}
+.themebtn .sw{height:64px;display:flex;align-items:flex-end;gap:6px;padding:10px}
+.themebtn .sw i{display:block;width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+.themebtn .tx{padding:8px 10px 10px;background:var(--card)}
+.themebtn .tx b{display:block;font-size:14px}.themebtn .tx small{color:var(--t3);font-size:12px;line-height:1.3;display:block}
+.hdr-btns{display:flex;gap:6px}

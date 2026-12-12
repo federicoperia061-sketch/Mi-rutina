@@ -6,6 +6,7 @@ import { today, num, nextDay, sessionId, generateRoutine } from './utils/trainin
 import Rutinas, { rowsFor } from './components/Rutinas'
 import Progreso from './components/Progreso'
 import { NewRoutineSheet, SwapSheet } from './components/Sheets'
+import Temas, { applyTheme, savedTheme } from './components/Temas'
 
 const ls = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d } catch { return d } },
@@ -59,6 +60,8 @@ function Gym({ user }) {
   const [sheet, setSheet] = useState(null) // { kind: 'new', proposal } | { kind: 'swap', j }
   const [restEnd, setRestEnd] = useState(0)
   const [toast, showToast] = useToast()
+  const [theme, setTheme] = useState(savedTheme)
+  const [themes, setThemes] = useState(false)
 
   // Cuando llegan los datos de la nube, ubicarse en el día que toca (solo la primera vez).
   const placed = useRef(sessions.length > 0)
@@ -122,7 +125,13 @@ function Gym({ user }) {
           <div className="sub">{n} {n === 1 ? 'entrenamiento guardado' : 'entrenamientos guardados'} · PPL 3 días</div>
         </div>
         <div className="hdr-r">
-          <button className="btn sm" onClick={() => setSheet({ kind: 'new', proposal: generateRoutine(plan) })}>Rutina nueva</button>
+          <div className="hdr-btns">
+            <button className="btn sm ghost" onClick={() => setThemes(true)} aria-label="Cambiar estilo" title="Cambiar estilo">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 22z" /><circle cx="7.5" cy="10.5" r="1.2" /><circle cx="12" cy="7" r="1.2" /><circle cx="16.5" cy="10.5" r="1.2" /></svg>
+              Estilo
+            </button>
+            <button className="btn sm" onClick={() => setSheet({ kind: 'new', proposal: generateRoutine(plan) })}>Rutina nueva</button>
+          </div>
           <SyncBadge sync={sync} user={user} />
         </div>
       </header>
@@ -146,6 +155,7 @@ function Gym({ user }) {
     {sheet?.kind === 'new' && <NewRoutineSheet plan={plan} proposal={sheet.proposal} setProposal={p => setSheet({ kind: 'new', proposal: p })}
       onRegenerate={() => setSheet({ kind: 'new', proposal: generateRoutine(plan) })} onAccept={acceptRoutine} onCancel={() => setSheet(null)} />}
     {sheet?.kind === 'swap' && <SwapSheet plan={plan} dayIdx={dayIdx} j={sheet.j} onPick={pickSwap} onCancel={() => setSheet(null)} />}
+    {themes && <Temas current={theme} onPick={id => { applyTheme(id); setTheme(id) }} onClose={() => setThemes(false)} />}
     <div className={'toast' + (toast ? ' on' : '')}>{toast}</div>
   </>
 }
