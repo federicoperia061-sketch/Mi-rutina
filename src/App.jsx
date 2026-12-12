@@ -118,11 +118,11 @@ function Gym({ user }) {
     <div className="wrap">
       <header>
         <div>
-          <h1>Mi rutina</h1>
+          <h1 className="brand"><img src="/icon-192.png" alt="" width="40" height="40" />Mi rutina</h1>
           <div className="sub">{n} {n === 1 ? 'entrenamiento guardado' : 'entrenamientos guardados'} · PPL 3 días</div>
         </div>
         <div className="hdr-r">
-          <button className="btn" onClick={() => setSheet({ kind: 'new', proposal: generateRoutine(plan) })}>Armar rutina nueva</button>
+          <button className="btn sm" onClick={() => setSheet({ kind: 'new', proposal: generateRoutine(plan) })}>Rutina nueva</button>
           <SyncBadge sync={sync} user={user} />
         </div>
       </header>
